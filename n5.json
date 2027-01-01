@@ -2,11 +2,21 @@
   "title": "Vazirlar mahkamasi",
   "sections": [
     {
-      "title": "1-bo‘lim",
+      "title": "1-bólim (1–3-bántler)",
       "articles": [
         {
           "num": 1,
-          "text": "1-band matni...",
+          "text": "Ózbekstan Respublikası Ministrler Kabineti atqarıwshı hákimiyattı ámelge asıradı.",
+          "audio": null
+        },
+        {
+          "num": 2,
+          "text": "Ministrler Kabineti quramına Bas ministr, onıń orınbasarları hám ministrler kiredi.",
+          "audio": null
+        },
+        {
+          "num": 3,
+          "text": "Ministrler Kabineti óz wákillikleri sheńberinde qararlar hám biylikler qabıl etedi.",
           "audio": null
         }
       ]
