@@ -1,20 +1,19 @@
-from add_nizom import add_nizom
+import json
+from pathlib import Path
 
-vazirlar_mahkamasi_articles = [
-    {
-        "num": 1,
-        "text": "1-statya / bánttiń haqıyqıy tekstin usı jerge qoyıń...",
-        "audio": None,
-    },
-    {
-        "num": 2,
-        "text": "2-statya / bánttiń haqıyqıy tekstin usı jerge qoyıń...",
-        "audio": None,
-    },
-]
+data = {
+    "title": "Ministrler Kabineti",
+    "section": "1-bo‘lim",
+    "articles": [
+        {"num": 1, "text": "1-modda / band matni...", "audio": None},
+        {"num": 2, "text": "2-modda / band matni...", "audio": None},
+    ],
+}
 
-add_nizom(
-    title="Ministrler Kabineti",
-    section_title="1-bólim",
-    articles=vazirlar_mahkamasi_articles,
-)
+p = Path("nizomlar.json")
+items = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+if not isinstance(items, list):
+    items = [items]
+items.append(data)
+p.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+print("OK: nizomlar.json yangilandi")
