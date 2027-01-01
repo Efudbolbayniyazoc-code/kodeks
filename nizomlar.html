@@ -1,9 +1,13 @@
-<!DOCTYPE html>
-<meta charset="utf-8">
+<!doctype html><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<h2>Nizomlar</h2>
-<style>body{background:#eef1f6;color:#17213a;font-family:sans-serif}a{display:block;padding:20px;margin:8px 0;border-radius:12px;background:#fff;color:#17213a;text-decoration:none}</style>
-<a href="https://lex.uz/docs/-100122">Davlat bayrog‘i</a>
-<a href="https://lex.uz/docs/-17260">Davlat gerbi</a>
-<a href="https://lex.uz/mact/-38608">Davlat madhiyasi</a>
+<style>body{background:#eef1f6;color:#17213a;font:17px sans-serif;padding:8px}button,article{display:block;width:100%;box-sizing:border-box;padding:20px;margin:8px 0;border:0;border-radius:12px;background:#fff;color:#17213a;font:inherit;text-align:left;white-space:pre-line}</style>
+<div id="a"></div>
+<script>
+const N=["Davlat bayrog‘i","Davlat gerbi","Davlat madhiyasi"];
+function el(t,x,f){const e=document.createElement(t);e.textContent=x;e.onclick=f;a.append(e)}
+function page(n,back){a.textContent="";el("h2",n);if(back)el("button","Orqaga",back);scrollTo(0,0)}
+function home(){page("Nizomlar");N.forEach((n,i)=>el("button",n,()=>fetch("n"+i+".json?"+Date.now()).then(r=>r.json()).then(A=>bolimlar(n,A))))}
+function bolimlar(n,A){page(n,home);if(!A.length)el("p","Matn hali qo‘shilmagan");
+for(let i=0;i<A.length;i+=50){const s=A.slice(i,i+50);el("button",(i/50+1)+"-bo‘lim ("+s[0][0]+" – "+s[s.length-1][0]+"-moddalar)",()=>{page(n,()=>bolimlar(n,A));s.forEach(m=>el("article",m[0]+"-modda. "+m[1]+"\n"+m[2]))})}}
+home();
+</script>
