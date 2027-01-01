@@ -9,7 +9,7 @@ function page(n,back){document.querySelectorAll("audio").forEach(x=>x.pause());a
 function home(){page("Nizomlar");N.forEach((n,i)=>el("button",n,()=>fetch("n"+i+".json?"+Date.now()).then(r=>r.json()).then(A=>bolimlar(n,A))))}
 function bolimlar(n,A){page(n,home);if(!A.length)el("p","Matn hali qo‘shilmagan");
 for(let i=0;i<A.length;i+=50){const s=A.slice(i,i+50);el("button",(i/50+1)+"-bo‘lim ("+s[0][0]+" – "+s[s.length-1][0]+"-moddalar)",()=>{page(n,()=>bolimlar(n,A));s.forEach(m=>el("article",m[0]+"-modda. "+m[1]+"\n"+m[2]))})}}
-new MutationObserver(()=>document.querySelectorAll("article:not([data-a])").forEach(e=>{e.dataset.a=1;const u=new Audio("audio/n"+N.indexOf(a.querySelector("h2").textContent)+"-"+e.textContent.split("-modda")[0]+".mp3");u.controls=true;u.preload="none";u.style.width="100%";e.append(u)})).observe(a,{childList:true});
+new MutationObserver(()=>document.querySelectorAll("article:not([data-a])").forEach(e=>{e.dataset.a=1;const u=new Audio("audio/n"+N.indexOf(a.querySelector("h2").textContent)+"-"+e.textContent.split("-modda")[0]+".mp3");u.controls=true;u.preload="none";u.onerror=()=>u.remove();u.style.width="100%";e.append(u)})).observe(a,{childList:true});
 document.addEventListener("play",e=>document.querySelectorAll("audio").forEach(x=>x!==e.target&&x.pause()),true);
 home();
 </script>
