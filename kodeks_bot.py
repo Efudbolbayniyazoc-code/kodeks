@@ -9,7 +9,7 @@ def start(m):
     a=re.fullmatch(r"/start (k\d+)_([\d-]+)",m.text)
     if not a:
         kb=types.InlineKeyboardMarkup()
-        kb.add(types.InlineKeyboardButton("Kodekslar",web_app=types.WebAppInfo(URL)),types.InlineKeyboardButton("Nizomlar",web_app=types.WebAppInfo(URL.split("?")[0]+"nizomlar.html?v=100")))
+        kb.add(types.InlineKeyboardButton("Kodekslar",web_app=types.WebAppInfo(URL)),types.InlineKeyboardButton("Nizomlar",web_app=types.WebAppInfo(URL.split("?")[0]+"nizomlar.html?v=102")))
         return bot.send_message(m.chat.id,"Bo'limni tanlang:",reply_markup=kb)
     for n,nom,text in json.load(open(a[1]+".json")):
         if n==a[2]:
