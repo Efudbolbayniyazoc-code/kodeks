@@ -1,24 +1,14 @@
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-body{font:16px sans-serif;margin:14px;background:#eef1f5;color:#152238}
-button{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-left:5px solid #1d4e89;border-radius:10px;background:#fff;color:#152238;font:inherit;text-align:left}
-</style>
-<h2 id="t"></h2>
-<div id="l"></div>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:16px/1.6 sans-serif;background:#eef1f5;color:#152238}button{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:10px;background:#fff;color:#152238;font:inherit;text-align:left}p{white-space:pre-wrap}</style>
+<h3 id="t">Yuklanmoqda</h3><div id="l"></div>
 <script>
-const KODEKSLAR=[["Jinoyat kodeksi", 100], ["Jinoyat-protsessual kodeksi", 100], ["Jinoyat-ijroiya kodeksi", 100], ["Fuqarolik kodeksi", 100], ["Fuqarolik protsessual kodeksi", 100], ["Iqtisodiy protsessual kodeksi", 100], ["Ma'muriy javobgarlik to'g'risidagi kodeksi", 100], ["Ma'muriy sud ishlarini yuritish to'g'risidagi kodeksi", 100], ["Mehnat kodeksi", 100], ["Oila kodeksi", 100], ["Soliq kodeksi", 100], ["Budjet kodeksi", 100], ["Bojxona kodeksi", 100], ["Yer kodeksi", 100], ["Suv kodeksi", 100], ["Uy-joy kodeksi", 100], ["Shaharsozlik kodeksi", 100], ["Saylov kodeksi", 100], ["Havo kodeksi", 100]];
-const path=[];
-function btn(name,fn){const b=document.createElement("button");b.textContent=name;b.onclick=fn;l.append(b)}
-function go(f){path.push(f);f()}
-function back(){if(path.length>1){btn("Orqaga",()=>{path.pop();path[path.length-1]()})}}
-function page(title){t.textContent=title;l.innerHTML="";back()}
-function home(){page("Kodekslar");KODEKSLAR.forEach(k=>btn(k[0],()=>go(()=>kodeks(k))))}
-function kodeks(k){page(k[0]);for(let a=1;a<=k[1];a+=50){const z=Math.min(a+49,k[1]);btn(a+"–"+z+"-moddalar",()=>go(()=>bolim(a,z)))}}
-function bolim(a,z){page(a+"–"+z+"-moddalar");for(let n=a;n<=z;n++)btn(n+"-modda",()=>go(()=>modda(n)))}
-function modda(n){page(n+"-modda");const p=document.createElement("p");p.textContent="Bu yerga modda matni yoziladi.";l.append(p)}
-window.Telegram?.WebApp?.expand();
-go(home);
+let D;const path=[];
+function btn(n,f){const b=document.createElement("button");b.textContent=n;b.onclick=f;l.append(b)}
+function go(f){path.push(f);f();scrollTo(0,0)}
+function page(n){t.textContent=n;l.innerHTML="";if(path.length>1)btn("Orqaga",()=>{path.pop();path[path.length-1]()})}
+function home(){page("Kodekslar");btn("Jinoyat kodeksi",()=>go(jk))}
+function jk(){page("Jinoyat kodeksi");for(let i=0;i<D.length;i+=50){const s=D.slice(i,i+50);btn(s[0][0]+" – "+s[s.length-1][0]+"-moddalar",()=>go(()=>bolim(s)))}}
+function bolim(s){page("Moddalar");s.forEach(m=>btn(m[0]+"-modda. "+m[1],()=>go(()=>modda(m))))}
+function modda(m){page(m[0]+"-modda. "+m[1]);const p=document.createElement("p");p.textContent=m[2];l.append(p)}
+fetch("jk.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;go(home)});
 </script>
