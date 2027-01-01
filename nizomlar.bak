@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<h2>Nizomlar</h2>
+<style>body{background:#eef1f6;color:#17213a;font-family:sans-serif}a{display:block;padding:20px;margin:8px 0;border-radius:12px;background:#fff;color:#17213a;text-decoration:none}</style>
+<a href="https://lex.uz/docs/-100122">Davlat bayrog‘i</a>
+<a href="https://lex.uz/docs/-17260">Davlat gerbi</a>
+<a href="https://lex.uz/mact/-38608">Davlat madhiyasi</a>
