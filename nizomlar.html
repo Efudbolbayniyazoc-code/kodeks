@@ -3,7 +3,7 @@
 <style>body{background:#eef1f6;color:#17213a;font:17px sans-serif;padding:8px}button,article{display:block;width:100%;box-sizing:border-box;padding:20px;margin:8px 0;border:0;border-radius:12px;background:#fff;color:#17213a;font:inherit;text-align:left;white-space:pre-line}</style>
 <div id="a"></div>
 <script>
-const N=["Davlat bayrog‘i","Davlat gerbi","Davlat madhiyasi"];
+const N=["Davlat bayrog‘i", "Davlat gerbi", "Davlat madhiyasi", "Iste’molchilar huquqlari"];
 function el(t,x,f){const e=document.createElement(t);e.textContent=x;e.onclick=f;a.append(e)}
 function page(n,back){document.querySelectorAll("audio").forEach(x=>x.pause());a.textContent="";el("h2",n);if(back)el("button","Orqaga",back);scrollTo(0,0)}
 function home(){page("Nizomlar");N.forEach((n,i)=>el("button",n,()=>fetch("n"+i+".json?"+Date.now()).then(r=>r.json()).then(A=>bolimlar(n,A))))}
