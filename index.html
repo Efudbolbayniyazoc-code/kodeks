@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font:16px sans-serif;margin:14px;background:#eef1f5;color:#152238}
+button{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-left:5px solid #1d4e89;border-radius:10px;background:#fff;color:#152238;font:inherit;text-align:left}
+</style>
+<h2 id="t"></h2>
+<div id="l"></div>
+<script>
+const KODEKSLAR=[["Jinoyat kodeksi",130],["Fuqarolik kodeksi",70]];
+const path=[];
+function btn(name,fn){const b=document.createElement("button");b.textContent=name;b.onclick=fn;l.append(b)}
+function go(f){path.push(f);f()}
+function back(){if(path.length>1){btn("Orqaga",()=>{path.pop();path[path.length-1]()})}}
+function page(title){t.textContent=title;l.innerHTML="";back()}
+function home(){page("Kodekslar");KODEKSLAR.forEach(k=>btn(k[0],()=>go(()=>kodeks(k))))}
+function kodeks(k){page(k[0]);for(let a=1;a<=k[1];a+=50){const z=Math.min(a+49,k[1]);btn(a+"–"+z+"-moddalar",()=>go(()=>bolim(a,z)))}}
+function bolim(a,z){page(a+"–"+z+"-moddalar");for(let n=a;n<=z;n++)btn(n+"-modda",()=>go(()=>modda(n)))}
+function modda(n){page(n+"-modda");const p=document.createElement("p");p.textContent="Bu yerga modda matni yoziladi.";l.append(p)}
+window.Telegram?.WebApp?.expand();
+go(home);
+</script>
